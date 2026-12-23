@@ -184,3 +184,12 @@ if (headerLink) {
         zeile.setAttribute("aria-current", "date");
     }
 })();
+
+
+// Infobox Betriebsferien ab dem 04.01.2027 (Zeitzone Schwerte) ausblenden
+(function () {
+    const box = document.getElementById("ferien-info");
+    if (box && Date.now() >= Date.parse("2027-01-04T00:00:00+01:00")) {
+        box.remove();
+    }
+})();
